@@ -1,70 +1,213 @@
-# Getting Started with Create React App
+# Google Flights Clone
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive, modern flight search application built with React that mimics the design and functionality of Google Flights. This application integrates with the Sky Scrapper API to provide real-time flight search capabilities.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Modern UI/UX**: Clean, professional design inspired by Google Flights
+- **Responsive Design**: Fully responsive across all device sizes
+- **Flight Search**: Search for flights with origin, destination, dates, and passenger preferences
+- **Airport Autocomplete**: Intelligent airport search with suggestions
+- **Trip Types**: Support for round-trip and one-way flights
+- **Real-time Results**: Live flight search results with filtering options
+- **Mock Data**: Includes mock flight data for development and testing
 
-### `npm start`
+## Screenshots
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The application features:
+- A beautiful gradient header with flight search form
+- Airport search with autocomplete suggestions
+- Date picker for departure and return dates
+- Passenger and cabin class selection
+- Flight results with detailed information
+- Responsive design for mobile and desktop
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Technologies Used
 
-### `npm test`
+- **React 18**: Modern React with hooks and context
+- **CSS3**: Custom styling with responsive design
+- **React DatePicker**: Date selection component
+- **React Icons**: Icon library for UI elements
+- **Context API**: State management
+- **Sky Scrapper API**: Flight search API (RapidAPI)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting Started
 
-### `npm run build`
+### Prerequisites
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js (version 14 or higher)
+- npm or yarn package manager
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd google-flights-clone
+```
 
-### `npm run eject`
+2. Install dependencies:
+```bash
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+3. Configure API Key:
+   - Sign up for a RapidAPI account
+   - Subscribe to the Sky Scrapper API
+   - Get your API key from RapidAPI
+   - Update the `API_KEY` constant in `src/services/flightApi.js`
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4. Start the development server:
+```bash
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## API Configuration
 
-## Learn More
+### Sky Scrapper API Setup
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+1. Visit [RapidAPI Sky Scrapper](https://rapidapi.com/apiheya/api/sky-scrapper)
+2. Subscribe to a plan (Basic plan offers 20 requests/month)
+3. Copy your API key
+4. Update the `API_KEY` constant in `src/services/flightApi.js`
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```javascript
+const API_KEY = 'YOUR_ACTUAL_API_KEY_HERE';
+```
 
-### Code Splitting
+### API Endpoints Used
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- **Search Airports**: `/api/v1/flights/searchAirport`
+- **Search Flights**: `/api/v1/flights/searchFlights`
+- **Nearby Airports**: `/api/v1/flights/getNearByAirports`
 
-### Analyzing the Bundle Size
+## Project Structure
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```
+src/
+├── components/
+│   ├── Header.js              # Application header
+│   ├── Header.css
+│   ├── FlightSearch.js        # Main search form
+│   ├── FlightSearch.css
+│   ├── FlightResults.js       # Flight results display
+│   └── FlightResults.css
+├── context/
+│   └── FlightContext.js       # State management
+├── services/
+│   └── flightApi.js           # API service functions
+├── App.js                     # Main application component
+├── App.css                    # Global styles
+└── index.js                   # Application entry point
+```
 
-### Making a Progressive Web App
+## Usage
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Basic Flight Search
 
-### Advanced Configuration
+1. **Select Trip Type**: Choose between round-trip or one-way
+2. **Enter Origin**: Type city or airport name (autocomplete available)
+3. **Enter Destination**: Type city or airport name (autocomplete available)
+4. **Select Dates**: Choose departure and return dates
+5. **Set Preferences**: Select number of passengers and cabin class
+6. **Search**: Click "Search flights" to find available flights
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Features
 
-### Deployment
+- **Airport Swap**: Click the swap button to exchange origin and destination
+- **Smart Suggestions**: Airport search provides intelligent suggestions
+- **Date Validation**: Return date automatically set to day after departure
+- **Responsive Filters**: Sort and filter flight results
+- **Loading States**: Visual feedback during search operations
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Customization
 
-### `npm run build` fails to minify
+### Styling
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The application uses custom CSS with CSS variables for easy theming. Main color scheme:
+
+- Primary: `#1a73e8` (Google Blue)
+- Background: `#f8f9fa`
+- Text: `#1a1a1a`
+- Accent: `#667eea` to `#764ba2` (gradient)
+
+### Adding New Features
+
+1. **New Components**: Create in `src/components/`
+2. **State Management**: Extend `FlightContext.js`
+3. **API Integration**: Add new functions in `flightApi.js`
+4. **Styling**: Create corresponding CSS files
+
+## Deployment
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+### Deploy to Netlify
+
+1. Build the project: `npm run build`
+2. Drag the `build` folder to Netlify
+3. Configure environment variables if needed
+
+### Deploy to Vercel
+
+1. Install Vercel CLI: `npm i -g vercel`
+2. Deploy: `vercel`
+
+## API Rate Limits
+
+- **Basic Plan**: 20 requests/month
+- **Pro Plan**: 10,000 requests/month
+- **Ultra Plan**: 40,000 requests/month
+- **Mega Plan**: 300,000 requests/month
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature-name`
+3. Commit changes: `git commit -m 'Add feature'`
+4. Push to branch: `git push origin feature-name`
+5. Submit a pull request
+
+## Troubleshooting
+
+### Common Issues
+
+1. **API Key Not Working**: Ensure your RapidAPI subscription is active
+2. **No Flight Results**: Check API rate limits and subscription status
+3. **Styling Issues**: Clear browser cache and restart development server
+4. **Date Picker Not Working**: Ensure all dependencies are installed
+
+### Debug Mode
+
+Enable console logging by setting:
+```javascript
+const DEBUG = true; // In flightApi.js
+```
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Acknowledgments
+
+- **Google Flights**: Design inspiration
+- **Sky Scrapper API**: Flight data provider
+- **React Community**: Open source contributions
+- **RapidAPI**: API marketplace platform
+
+## Support
+
+For support and questions:
+- Create an issue in the repository
+- Check the API documentation
+- Review the troubleshooting section
+
+---
+
+**Note**: This is a demonstration application. For production use, ensure proper error handling, security measures, and API key management.
